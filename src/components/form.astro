@@ -1,0 +1,241 @@
+---
+// Componente principal para el formulario de evaluación Cardiovascular.
+---
+<section class="max-w-3xl mx-auto p-6 lg:p-10 bg-white rounded-2xl shadow-2xl border border-gray-100">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold text-hospital-dark-blue mb-2">Evaluación de Riesgo Cardiovascular</h2>
+        <p class="text-gray-500">Ingrese sus datos para recibir una estimación de riesgo instantánea.</p>
+    </div>
+    
+    <form id="cardio-form">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-4 mb-6">
+            
+            <div class="col-span-1">
+                <label for="age" class="block text-sm font-semibold text-hospital-teal mb-1">Edad (años):</label>
+                <input type="number" id="age" min="1" required 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-hospital-mint focus:border-hospital-mint transition">
+            </div>
+            
+            <div class="col-span-1">
+                <label for="gender" class="block text-sm font-semibold text-hospital-teal mb-1">Género:</label>
+                <select id="gender" required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-hospital-mint focus:border-hospital-mint transition appearance-none">
+                    <option value="" disabled selected>Seleccione...</option>
+                    <option value="Female">Mujer (1)</option>
+                    <option value="Male">Hombre (2)</option>
+                </select>
+            </div>
+
+            <div class="col-span-1">
+                <label for="height" class="block text-sm font-semibold text-hospital-teal mb-1">Altura (cm):</label>
+                <input type="number" id="height" min="50" required 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-hospital-mint focus:border-hospital-mint transition">
+            </div>
+            
+            <div class="col-span-1">
+                <label for="weight" class="block text-sm font-semibold text-hospital-teal mb-1">Peso (kg):</label>
+                <input type="number" id="weight" step="0.1" min="20" required 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-hospital-mint focus:border-hospital-mint transition">
+            </div>
+            
+            <div class="col-span-1">
+                <label for="ap_hi" class="block text-sm font-semibold text-hospital-teal mb-1">Presión Sistólica (ap_hi):</label>
+                <input type="number" id="ap_hi" min="70" required 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-hospital-mint focus:border-hospital-mint transition">
+            </div>
+            
+            <div class="col-span-1">
+                <label for="ap_lo" class="block text-sm font-semibold text-hospital-teal mb-1">Presión Diastólica (ap_lo):</label>
+                <input type="number" id="ap_lo" min="40" required 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-hospital-mint focus:border-hospital-mint transition">
+            </div>
+
+            <div class="col-span-1">
+                <label for="cholesterol" class="block text-sm font-semibold text-hospital-teal mb-1">Colesterol:</label>
+                <select id="cholesterol" required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-hospital-mint focus:border-hospital-mint transition appearance-none">
+                    <option value="1">1: Normal</option>
+                    <option value="2">2: Sobre lo Normal</option>
+                    <option value="3">3: Muy Sobre lo Normal</option>
+                </select>
+            </div>
+
+            <div class="col-span-1">
+                <label for="gluc" class="block text-sm font-semibold text-hospital-teal mb-1">Glucosa:</label>
+                <select id="gluc" required 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-hospital-mint focus:border-hospital-mint transition appearance-none">
+                    <option value="1">1: Normal</option>
+                    <option value="2">2: Sobre lo Normal</option>
+                    <option value="3">3: Muy Sobre lo Normal</option>
+                </select>
+            </div>
+            
+            <div class="col-span-1 hidden md:block"></div> 
+        </div>
+        
+        <div class="grid grid-cols-3 gap-6 border-t border-gray-200 pt-6 mt-6">
+            <div class="flex flex-col items-center">
+                <label class="text-sm font-semibold text-hospital-dark-blue mb-2">Fumador:</label>
+                <div class="flex space-x-4">
+                    <label class="inline-flex items-center"><input type="radio" name="smoke" value="1" required class="form-radio text-hospital-mint h-5 w-5 mr-1"> Sí</label>
+                    <label class="inline-flex items-center"><input type="radio" name="smoke" value="0" required class="form-radio text-hospital-mint h-5 w-5 mr-1"> No</label>
+                </div>
+            </div>
+            <div class="flex flex-col items-center">
+                <label class="text-sm font-semibold text-hospital-dark-blue mb-2">Consumo de Alcohol:</label>
+                <div class="flex space-x-4">
+                    <label class="inline-flex items-center"><input type="radio" name="alco" value="1" required class="form-radio text-hospital-mint h-5 w-5 mr-1"> Sí</label>
+                    <label class="inline-flex items-center"><input type="radio" name="alco" value="0" required class="form-radio text-hospital-mint h-5 w-5 mr-1"> No</label>
+                </div>
+            </div>
+            <div class="flex flex-col items-center">
+                <label class="text-sm font-semibold text-hospital-dark-blue mb-2">Actividad Física:</label>
+                <div class="flex space-x-4">
+                    <label class="inline-flex items-center"><input type="radio" name="active" value="1" required class="form-radio text-hospital-mint h-5 w-5 mr-1"> Sí</label>
+                    <label class="inline-flex items-center"><input type="radio" name="active" value="0" required class="form-radio text-hospital-mint h-5 w-5 mr-1"> No</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="status-message" class="message my-8 p-4 rounded-xl font-medium text-center text-hospital-dark-blue bg-hospital-mint/20 border border-hospital-mint hidden"></div>
+        <div id="result-box" class="result my-8 p-6 rounded-xl hidden transition-all duration-300"></div>
+
+        <div class="flex justify-between mt-8 space-x-4">
+            <button type="submit" id="send-btn" 
+                    class="flex-1 py-3 px-4 rounded-xl shadow-lg text-lg font-bold text-black hover:text-white bg-hospital-teal hover:bg-[#205A61] transition duration-150 ease-in-out disabled:bg-gray-400 disabled:cursor-not-allowed">
+                Enviar Evaluación
+            </button>
+            <button type="button" id="clear-btn" 
+                    class="flex-1 py-3 px-4 rounded-xl shadow-lg text-lg font-bold text-black hover:text-white bg-hospital-dark-blue hover:bg-[#15344A] transition duration-150 ease-in-out">
+                Borrar Todo
+            </button>
+        </div>
+    </form>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Obtencion de botones
+        const form = document.getElementById('cardio-form');
+        const clearBtn = document.getElementById('clear-btn');
+        const statusMessage = document.getElementById('status-message');
+        const resultBox = document.getElementById('result-box');
+        const sendBtn = document.getElementById('send-btn');
+        const API_URL = 'http://127.0.0.1:5000/predict'; 
+        const successBg = 'bg-[#5AB8A9]/30';
+        const successBorder = 'border-[#5AB8A9]'; 
+        const successText = 'text-[#1D4C6C]';
+
+        const showStatus = (text, isError = false) => {
+            statusMessage.textContent = text;
+            statusMessage.classList.remove('hidden');
+            resultBox.classList.add('hidden'); 
+            
+            // Limpiar y aplicar clases
+            statusMessage.className = 'message my-8 p-4 rounded-xl font-medium text-center';
+
+            if (isError) {
+                statusMessage.classList.add('bg-red-100', 'border', 'border-red-400', 'text-red-800');
+            } else {
+                statusMessage.classList.add(successBg, 'border', successBorder, successText);
+            }
+        };
+
+        clearBtn.addEventListener('click', () => {
+            form.reset();
+            statusMessage.classList.add('hidden');
+            resultBox.classList.add('hidden');
+            resultBox.innerHTML = '';
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            showStatus('✅ Información correctamente enviada. Iniciando evaluación...');
+            sendBtn.disabled = true;
+
+            const getRadioValue = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value;
+
+            const mapGender = (value) => {
+                if (value === 'Female') return 1;
+                if (value === 'Male') return 2;
+                return null; 
+            };
+
+            // Recoger datos
+            const formData = {
+                edad: parseInt(document.getElementById('age').value),
+                genero: mapGender(document.getElementById('gender').value),
+                altura: parseInt(document.getElementById('height').value),
+                peso: parseFloat(document.getElementById('weight').value),
+                presion_sistolica: parseInt(document.getElementById('ap_hi').value),
+                presion_diastolica: parseInt(document.getElementById('ap_lo').value),
+                colesterol: parseInt(document.getElementById('cholesterol').value),
+                glucosa: parseInt(document.getElementById('gluc').value),
+                fuma: parseInt(getRadioValue('smoke')),
+                bebe: parseInt(getRadioValue('alco')),
+                actividad: parseInt(getRadioValue('active'))
+            };
+            
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            showStatus('⏳ Evaluando resultados...');
+
+            try {
+                // Enviar datos al Backend
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const isRisk = data.cardio_risk === 1;
+                
+                let message = '';
+                let riskClass = '';
+                
+                // Mostrar Resultado
+                if (isRisk) {
+                    message = `
+                        <h3 class="text-2xl font-bold text-red-700 mb-3 flex items-center justify-center">
+                            <svg class="w-8 h-8 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                            ¡ATENCIÓN! Riesgo Elevado (${data.risk_percentage}%)
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            El modelo sugiere un alto riesgo de enfermedad cardiovascular. Por favor, 
+                            <strong class="text-red-700">programe una cita médica de seguimiento</strong> lo antes posible.
+                        </p>
+                    `;
+                    riskClass = 'bg-red-100 text-red-900 border border-red-400';
+                    showStatus('✔️ Evaluación completada: Riesgo detectado.', true);
+                } else {
+                    message = `
+                        <h3 class="text-2xl font-bold text-hospital-teal mb-3 flex items-center justify-center">
+                            <svg class="w-8 h-8 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                            Riesgo Bajo (${data.risk_percentage}%)
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            El sistema no detecta un riesgo cardiovascular elevado. ¡Excelente!
+                        </p>
+                    `;
+                    riskClass = 'bg-hospital-mint/30 text-hospital-dark-blue border border-hospital-mint';
+                    showStatus('✔️ Evaluación completada: Riesgo bajo.');
+                }
+
+                resultBox.innerHTML = message;
+                resultBox.className = `result my-8 p-6 rounded-xl ${riskClass}`; 
+                resultBox.classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error al conectar con la API:', error);
+                showStatus('❌ Error al conectar con el servidor de evaluación. Intente de nuevo mas tarde.', true);
+            } finally {
+                sendBtn.disabled = false;
+            }
+        });
+    });
+</script>
